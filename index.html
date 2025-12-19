@@ -3,23 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Tus citas sin cuaderno ni olvidos - Gestiona tus citas fácilmente por WhatsApp" />
-  <title>TuCitas - Tus citas sin cuaderno ni olvidos</title>
-  <link rel="stylesheet" href="style.css" />
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="TuCitas - Tu turno, sin vueltas. Gestiona tus citas fácilmente por WhatsApp. Sin complicaciones, sin olvidos. Ideal para peluquerías, consultorios y más." />
+  <meta name="keywords" content="citas, turnos, agenda, WhatsApp, peluquería, consultorio, gestión, recordatorios" />
+  <meta name="author" content="TuCitas" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tucitas.co" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tucitas.co" />
+  <meta property="og:title" content="TuCitas - Tu turno, sin vueltas" />
+  <meta property="og:description" content="Gestiona tus citas fácilmente por WhatsApp. Sin complicaciones, sin olvidos." />
+  <meta property="og:image" content="logo.png" />
+  <meta property="og:locale" content="es_CO" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TuCitas - Tu turno, sin vueltas" />
+  <meta name="twitter:description" content="Gestiona tus citas fácilmente por WhatsApp. Sin complicaciones, sin olvidos." />
+  <meta name="twitter:image" content="logo.png" />
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2c5282" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TuCitas" />
+  <link rel="apple-touch-icon" href="icon-192.svg" />
+  
+  <title>TuCitas - Tu turno, sin vueltas</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Google Analytics (placeholder - replace G-XXXXXXXXXX with your ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TuCitas",
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "description": "Gestiona tus citas fácilmente por WhatsApp",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "COP"
+    }
+  }
+  </script>
 </head>
 <body>
+  <!-- Dark Mode Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+    <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+
   <div class="container">
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="logo-container">
-        <img src="logo.png" alt="TuCitas Logo" class="logo" />
+        <img src="logo.png" alt="TuCitas Logo" class="logo" loading="lazy" />
       </div>
       
       <h1 class="brand-name">TuCitas</h1>
       <p class="tagline">Tu turno, sin vueltas.</p>
+      
+      <!-- Social Proof Counter -->
+      <div class="social-proof">
+        <div class="counter-wrapper">
+          <span class="counter" data-target="1500">0</span>
+          <span class="counter-label">profesionales confían en nosotros</span>
+        </div>
+      </div>
       
       <div class="transformation-visual">
         <div class="old-way">
@@ -57,7 +145,8 @@
       
       <a href="https://wa.me/573218907254?text=Hola,%20quiero%20probar%20TuCitas%20gratis" 
          class="cta-button" 
-         target="_blank">
+         target="_blank"
+         id="ctaHero">
         <svg class="whatsapp-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/>
         </svg>
@@ -82,13 +171,391 @@
         </div>
       </div>
     </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works" id="como-funciona">
+      <h2 class="section-title">¿Cómo funciona?</h2>
+      <p class="section-subtitle">Solo 3 simples pasos para empezar</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-icon">💬</div>
+          <h3>Escríbenos</h3>
+          <p>Envía un mensaje por WhatsApp y te configuramos tu agenda</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-icon">📲</div>
+          <h3>Recibe citas</h3>
+          <p>Tus clientes agendan directamente desde WhatsApp</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-icon">✅</div>
+          <h3>Confirma y listo</h3>
+          <p>Recordatorios automáticos para ti y tus clientes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Savings Calculator Section -->
+    <section class="calculator-section" id="calculadora">
+      <h2 class="section-title">💰 Calcula tu ahorro</h2>
+      <p class="section-subtitle">Descubre cuánto tiempo ahorras con TuCitas</p>
+      
+      <div class="calculator">
+        <div class="calc-input">
+          <label for="clientsPerDay">¿Cuántos clientes atiendes al día?</label>
+          <input type="range" id="clientsPerDay" min="1" max="50" value="10" />
+          <span class="calc-value" id="clientsValue">10</span>
+        </div>
+        
+        <div class="calc-results">
+          <div class="calc-result">
+            <span class="result-number" id="hoursWeek">5</span>
+            <span class="result-label">horas/semana ahorradas</span>
+          </div>
+          <div class="calc-result">
+            <span class="result-number" id="hoursMonth">20</span>
+            <span class="result-label">horas/mes ahorradas</span>
+          </div>
+          <div class="calc-result highlight">
+            <span class="result-number" id="moneyMonth">$200.000</span>
+            <span class="result-label">COP ahorro estimado/mes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonios">
+      <h2 class="section-title">⭐ Lo que dicen nuestros clientes</h2>
+      <p class="section-subtitle">Miles de profesionales ya confían en TuCitas</p>
+      
+      <div class="testimonials-carousel">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"TuCitas cambió mi peluquería. Ya no pierdo citas ni clientes olvidados. ¡Es increíble!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">👩‍🦱</div>
+              <div class="author-info">
+                <strong>María García</strong>
+                <span>Dueña de Peluquería Style</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Como médico, necesitaba algo simple. TuCitas es exactamente eso. Mis pacientes están felices."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">👨‍⚕️</div>
+              <div class="author-info">
+                <strong>Dr. Carlos Rodríguez</strong>
+                <span>Médico General</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Ahorré horas de trabajo semanal. El sistema de recordatorios es fantástico, reduce las inasistencias."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">💆‍♀️</div>
+              <div class="author-info">
+                <strong>Laura Martínez</strong>
+                <span>Spa Relax Center</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Mi consultorio odontológico nunca estuvo tan organizado. TuCitas es imprescindible."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">🦷</div>
+              <div class="author-info">
+                <strong>Dra. Ana Sánchez</strong>
+                <span>Odontóloga</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Perfecto para mi barbería. Mis clientes pueden agendar 24/7 y yo solo me preocupo por atenderlos."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">💈</div>
+              <div class="author-info">
+                <strong>Andrés López</strong>
+                <span>Barber Shop Premium</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-nav">
+          <button class="nav-btn prev" id="prevTestimonial" aria-label="Anterior">❮</button>
+          <div class="nav-dots" id="testimonialDots"></div>
+          <button class="nav-btn next" id="nextTestimonial" aria-label="Siguiente">❯</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="precios">
+      <h2 class="section-title">💎 Planes que se adaptan a ti</h2>
+      <p class="section-subtitle">Empieza gratis, crece con nosotros</p>
+      
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Gratis</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">0</span>
+              <span class="period">/mes</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li>✅ Hasta 50 citas/mes</li>
+            <li>✅ Recordatorios básicos</li>
+            <li>✅ 1 usuario</li>
+            <li>❌ Reportes</li>
+            <li>❌ Soporte prioritario</li>
+          </ul>
+          <a href="https://wa.me/573218907254?text=Hola,%20quiero%20el%20plan%20Gratis%20de%20TuCitas" class="pricing-btn" target="_blank">Empezar Gratis</a>
+        </div>
+        
+        <div class="pricing-card popular">
+          <div class="popular-badge">⭐ Más Popular</div>
+          <div class="pricing-header">
+            <h3>Profesional</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">49.000</span>
+              <span class="period">/mes</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li>✅ Citas ilimitadas</li>
+            <li>✅ Recordatorios avanzados</li>
+            <li>✅ Hasta 3 usuarios</li>
+            <li>✅ Reportes básicos</li>
+            <li>✅ Soporte WhatsApp</li>
+          </ul>
+          <a href="https://wa.me/573218907254?text=Hola,%20quiero%20el%20plan%20Profesional%20de%20TuCitas" class="pricing-btn primary" target="_blank">Elegir Plan</a>
+        </div>
+        
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Empresarial</h3>
+            <div class="price">
+              <span class="currency">$</span>
+              <span class="amount">99.000</span>
+              <span class="period">/mes</span>
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li>✅ Todo del Profesional</li>
+            <li>✅ Usuarios ilimitados</li>
+            <li>✅ Múltiples sucursales</li>
+            <li>✅ Reportes avanzados</li>
+            <li>✅ Soporte prioritario 24/7</li>
+          </ul>
+          <a href="https://wa.me/573218907254?text=Hola,%20quiero%20el%20plan%20Empresarial%20de%20TuCitas" class="pricing-btn" target="_blank">Contactar Ventas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+      <h2 class="section-title">❓ Preguntas Frecuentes</h2>
+      <p class="section-subtitle">Resolvemos tus dudas</p>
+      
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Necesito descargar alguna app?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>¡No! TuCitas funciona directamente desde WhatsApp. No necesitas instalar nada adicional. Solo escríbenos y te configuramos todo.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Cómo agendan mis clientes?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Tus clientes te escriben por WhatsApp y el sistema les muestra los horarios disponibles. Ellos eligen y listo, queda confirmada automáticamente.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Los recordatorios son automáticos?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sí, el sistema envía recordatorios automáticos a tus clientes un día antes y horas antes de su cita. Reduces drásticamente las inasistencias.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Puedo cancelar cuando quiera?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Por supuesto. No hay contratos de permanencia. Puedes cancelar tu suscripción en cualquier momento sin penalidades.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Es seguro mis datos?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutamente. Usamos encriptación de nivel bancario y cumplimos con todas las normas de protección de datos en Colombia.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Qué pasa si necesito ayuda?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Nuestro equipo de soporte está disponible por WhatsApp. En planes Profesional y Empresarial tienes soporte prioritario.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact" id="contacto">
+      <h2 class="section-title">📬 ¿Tienes preguntas?</h2>
+      <p class="section-subtitle">Escríbenos y te respondemos rápido</p>
+      
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nombre *</label>
+            <input type="text" id="name" name="name" required placeholder="Tu nombre completo" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="tu@email.com" />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input type="tel" id="phone" name="phone" placeholder="3XX XXX XXXX" />
+          </div>
+          <div class="form-group">
+            <label for="business">Tipo de negocio</label>
+            <select id="business" name="business">
+              <option value="">Selecciona una opción</option>
+              <option value="peluqueria">Peluquería / Barbería</option>
+              <option value="salud">Consultorio médico</option>
+              <option value="spa">Spa / Centro de belleza</option>
+              <option value="dental">Clínica dental</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Mensaje *</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn">
+          <svg class="whatsapp-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/>
+          </svg>
+          Enviar por WhatsApp
+        </button>
+      </form>
+    </section>
   </div>
 
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/573218907254?text=Hola,%20tengo%20una%20pregunta%20sobre%20TuCitas" 
+     class="floating-whatsapp" 
+     target="_blank"
+     aria-label="Contactar por WhatsApp">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="white"/>
+    </svg>
+  </a>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <span>💬 ¿Necesitas ayuda?</span>
+      <button class="chat-close" id="chatClose">×</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-message bot">
+        <p>¡Hola! 👋 ¿En qué puedo ayudarte hoy?</p>
+      </div>
+      <div class="chat-options">
+        <button class="chat-option" data-message="Quiero información sobre precios">💰 Ver precios</button>
+        <button class="chat-option" data-message="Quiero probar TuCitas gratis">🆓 Probar gratis</button>
+        <button class="chat-option" data-message="Tengo una duda sobre el servicio">❓ Tengo una duda</button>
+      </div>
+    </div>
+  </div>
+  <button class="chat-toggle" id="chatToggle" aria-label="Abrir chat">
+    <span class="chat-icon">💬</span>
+    <span class="chat-notification">1</span>
+  </button>
+
   <footer>
-    <p>© 2025 TuCitas - Bogotá, Colombia</p>
-    <p>PLAN DE NEGOCIO APLICADO/55521/SEGUNDO BLOQUE/25P05</p>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h4>TuCitas</h4>
+        <p>Tu turno, sin vueltas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TuCitas - Bogotá, Colombia</p>
+      <p>PLAN DE NEGOCIO APLICADO/55521/SEGUNDO BLOQUE/25P05</p>
+    </div>
   </footer>
 
   <script src="script.js"></script>
+  
+  <!-- Register Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.log('SW failed:', err));
+      });
+    }
+  </script>
 </body>
 </html>
